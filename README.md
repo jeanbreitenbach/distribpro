@@ -47,6 +47,12 @@ Endereço: **`/catalogo`** (ex.: `https://seu-sistema.onrender.com/catalogo`). N
 
 **Tabelas nutricionais**: as da Idealpan, Dona Creuza e Tinô foram copiadas do site oficial (www.idealpan.com.br), junto com ingredientes, alérgicos e modo de preparo. Elas mostram o link da fonte. As da **Tia Tânia** ainda são valores de **referência** e aparecem com aviso, porque o site tiatania.com.br não respondeu. Quando tiver a tabela da embalagem, copie-a para `lib/catalogo.js` e marque `confirmada: true`.
 
+## Catálogo como site (Netlify)
+
+`./site/build.sh` gera o catálogo como **site estático** (sem servidor) em `site/saida/catalogo/` e o pacote `site/saida/catalogo-site.zip`, com os preços de `android/precos.json`.
+
+Para publicar no **Netlify**: entre em https://app.netlify.com/drop (com uma conta gratuita) e solte o arquivo `.zip`. O Netlify devolve um link `https://nome-aleatorio.netlify.app`, que pode ser renomeado em *Site configuration → Change site name* (ex.: `mayrink-catalogo.netlify.app`). Para atualizar, rode o script de novo e solte o novo `.zip` em *Deploys* do mesmo site: o link continua o mesmo.
+
 ## App Android do catálogo (APK)
 
 O catálogo também existe como **app Android** ("Mayrink Catálogo"), para instalar no celular dos clientes e vendedores sem passar pela Play Store.

@@ -3,3 +3,4 @@ node_modules/
 .env
 android/saida/
 android/assinatura.jks
+site/saida/

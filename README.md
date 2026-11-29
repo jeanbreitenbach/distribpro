@@ -51,6 +51,8 @@ Endereço: **`/catalogo`** (ex.: `https://seu-sistema.onrender.com/catalogo`). N
 
 `./site/build.sh` gera o catálogo como **site estático** (sem servidor) em `site/saida/catalogo/` e o pacote `site/saida/catalogo-site.zip`, com os preços de `android/precos.json`.
 
+**Publicado em: https://mayrink-catalogo.netlify.app** (site `mayrink-catalogo` no Netlify).
+
 Para publicar no **Netlify**: entre em https://app.netlify.com/drop (com uma conta gratuita) e solte o arquivo `.zip`. O Netlify devolve um link `https://nome-aleatorio.netlify.app`, que pode ser renomeado em *Site configuration → Change site name* (ex.: `mayrink-catalogo.netlify.app`). Para atualizar, rode o script de novo e solte o novo `.zip` em *Deploys* do mesmo site: o link continua o mesmo.
 
 ## App Android do catálogo (APK)

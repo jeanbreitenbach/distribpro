@@ -14,8 +14,8 @@
 # Senha: variável ASSINATURA_SENHA (padrão "mayrink-catalogo").
 set -euo pipefail
 
-VERSAO_CODIGO=3
-VERSAO_NOME="1.2"
+VERSAO_CODIGO=4
+VERSAO_NOME="1.3"
 
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 RAIZ="$(dirname "$AQUI")"

@@ -98,7 +98,17 @@ dialog::backdrop{background:rgba(30,12,8,.55)}
 .j-foto{background:var(--amarelo);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
 @media (max-width:759px){.j-foto{aspect-ratio:auto;height:min(34dvh,300px)}}
 @media (min-width:760px){.j-foto{aspect-ratio:auto;min-height:100%}}
+.j-foto{position:relative}
 .j-foto img{width:100%;height:100%;object-fit:contain}
+.galeria{position:absolute;inset:0}
+.trilho{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.trilho img{flex:0 0 100%;scroll-snap-align:center}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.seta.esq{left:10px}.seta.dir{right:10px}
+.pontos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.pontos button{width:9px;height:9px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;transition:width .2s}
+.pontos button.on{background:#fff;width:22px}
 .j-info{padding:18px 18px 8px}
 .j-cod{font-size:12px;font-weight:700;color:var(--suave);letter-spacing:.5px;text-transform:uppercase}
 .j-nome{margin:4px 0 2px;font-size:21px;line-height:1.2;font-family:Georgia,serif}
@@ -355,7 +365,11 @@ footer a{color:inherit}
 
   const VD = { kcal: 2000, carboidratos: 300, proteinas: 50, gordurasTotais: 65, gordurasSaturadas: 20, sodio: 2000 };
   function preencher(p) {
-    $('jFoto').innerHTML = foto(p, true);
+    const fotos = [...(p.fotos || []), p.imagem].filter(Boolean);
+    $('jFoto').innerHTML = fotos.length < 2 ? foto(p, true)
+      : `<div class="galeria"><div class="trilho">${fotos.map(f => `<img src="${esc(f)}" alt="${esc(p.nome)}">`).join('')}</div>
+         <button type="button" class="seta esq" data-d="-1" aria-label="Foto anterior">‹</button><button type="button" class="seta dir" data-d="1" aria-label="Próxima foto">›</button>
+         <div class="pontos">${fotos.map((_, i) => `<button type="button" data-f="${i}" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"></button>`).join('')}</div></div>`;
     $('jCod').textContent = (p.codigo ? `Código ${p.codigo} · ` : '') + p.categoria;
     $('jNome').textContent = p.nome;
     $('jMarca').textContent = p.marca === '—' ? '' : `Marca: ${p.marca}`;
@@ -402,6 +416,18 @@ footer a{color:inherit}
     $('janela').querySelector('.corpo').scrollTop = 0;
   }
 
+  // Galeria de fotos na janela do produto: arrastar, setas ou bolinhas
+  $('jFoto').addEventListener('click', e => {
+    const t = $('jFoto').querySelector('.trilho'); if (!t) return;
+    const s = e.target.closest('.seta'), b = e.target.closest('.pontos button');
+    if (s) t.scrollBy({ left: +s.dataset.d * t.clientWidth, behavior: 'smooth' });
+    if (b) t.scrollTo({ left: +b.dataset.f * t.clientWidth, behavior: 'smooth' });
+  });
+  $('jFoto').addEventListener('scroll', e => {
+    if (!e.target.classList || !e.target.classList.contains('trilho')) return;
+    const i = Math.round(e.target.scrollLeft / e.target.clientWidth);
+    $('jFoto').querySelectorAll('.pontos button').forEach((b, k) => b.classList.toggle('on', k === i));
+  }, true);
   $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; categoria = b.dataset.c; chips(); listar(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('busca').addEventListener('input', e => { termo = e.target.value; listar(); });
   $('lista').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) abrir(+c.dataset.i); });

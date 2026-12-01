@@ -963,11 +963,7 @@ window.CATALOGO = {
     "gordurasTotais": 26.0,
     "gordurasSaturadas": 9.5,
     "sodio": 1300
-   },
-   "fotos": [
-    "img/p61_a.jpg",
-    "img/p61_b.jpg"
-   ]
+   }
   },
   {
    "codigo": "70",
@@ -986,11 +982,7 @@ window.CATALOGO = {
     "gordurasTotais": 26.0,
     "gordurasSaturadas": 9.5,
     "sodio": 1300
-   },
-   "fotos": [
-    "img/p70_a.jpg",
-    "img/p70_b.jpg"
-   ]
+   }
   },
   {
    "codigo": "255",

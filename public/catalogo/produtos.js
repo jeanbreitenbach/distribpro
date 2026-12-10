@@ -366,26 +366,7 @@ window.CATALOGO = {
    "preco": 37.99,
    "unidade": "KG",
    "estoque": null,
-   "imagem": null,
-   "nutricao": {
-    "kcal": 330,
-    "carboidratos": 3.0,
-    "proteinas": 22.6,
-    "gordurasTotais": 25.2,
-    "gordurasSaturadas": 15.0,
-    "sodio": 580
-   }
-  },
-  {
-   "codigo": "369",
-   "nome": "Queijo Mussarela Fatiada P4",
-   "marca": "Edulat",
-   "embalagem": "Peça fatiada",
-   "categoria": "Queijos",
-   "preco": 36.0,
-   "unidade": "KG",
-   "estoque": null,
-   "imagem": null,
+   "imagem": "img/kh374_a.jpg",
    "nutricao": {
     "kcal": 330,
     "carboidratos": 3.0,
@@ -402,6 +383,28 @@ window.CATALOGO = {
    "embalagem": "Peça fatiada",
    "categoria": "Queijos",
    "preco": 37.99,
+   "unidade": "KG",
+   "estoque": null,
+   "imagem": "img/kh375_a.jpg",
+   "nutricao": {
+    "kcal": 330,
+    "carboidratos": 3.0,
+    "proteinas": 22.6,
+    "gordurasTotais": 25.2,
+    "gordurasSaturadas": 15.0,
+    "sodio": 580
+   },
+   "fotos": [
+    "img/kh375_b.jpg"
+   ]
+  },
+  {
+   "codigo": "369",
+   "nome": "Queijo Mussarela Fatiada P4",
+   "marca": "Edulat",
+   "embalagem": "Peça fatiada",
+   "categoria": "Queijos",
+   "preco": 36.0,
    "unidade": "KG",
    "estoque": null,
    "imagem": null,

@@ -684,6 +684,25 @@ window.CATALOGO = {
    }
   },
   {
+   "codigo": "377",
+   "nome": "Nata 3,5 kg",
+   "marca": "Kase Haus",
+   "embalagem": "Balde 3,5 kg",
+   "categoria": "Laticínios & Cremosos",
+   "preco": 64.19,
+   "unidade": "UN",
+   "estoque": null,
+   "imagem": "img/kh377_a.jpg",
+   "nutricao": {
+    "kcal": 340,
+    "carboidratos": 3.0,
+    "proteinas": 2.5,
+    "gordurasTotais": 35.0,
+    "gordurasSaturadas": 22.0,
+    "sodio": 40
+   }
+  },
+  {
    "codigo": "376",
    "nome": "Manteiga em Bloco sem Sal 5 kg",
    "marca": "Kase Haus",
@@ -700,25 +719,6 @@ window.CATALOGO = {
     "gordurasTotais": 86.0,
     "gordurasSaturadas": 48.0,
     "sodio": 4
-   }
-  },
-  {
-   "codigo": "377",
-   "nome": "Nata 3,5 kg",
-   "marca": "Kase Haus",
-   "embalagem": "Balde 3,5 kg",
-   "categoria": "Laticínios & Cremosos",
-   "preco": 64.19,
-   "unidade": "UN",
-   "estoque": null,
-   "imagem": null,
-   "nutricao": {
-    "kcal": 340,
-    "carboidratos": 3.0,
-    "proteinas": 2.5,
-    "gordurasTotais": 35.0,
-    "gordurasSaturadas": 22.0,
-    "sodio": 40
    }
   },
   {

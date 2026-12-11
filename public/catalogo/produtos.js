@@ -711,7 +711,7 @@ window.CATALOGO = {
    "preco": 30.13,
    "unidade": "KG",
    "estoque": null,
-   "imagem": null,
+   "imagem": "img/kh376_a.jpg",
    "nutricao": {
     "kcal": 758,
     "carboidratos": 0.0,

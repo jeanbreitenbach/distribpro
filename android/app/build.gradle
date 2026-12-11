@@ -13,8 +13,8 @@ android {
         applicationId 'br.com.qdiqueijo.catalogo'
         minSdk 23
         targetSdk 35
-        versionCode 22
-        versionName '3.1'
+        versionCode 23
+        versionName '3.2'
     }
     signingConfigs {
         if (chaveProps['storeFile']) {

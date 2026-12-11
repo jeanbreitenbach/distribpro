@@ -475,6 +475,25 @@ window.CATALOGO = {
    }
   },
   {
+   "codigo": "379",
+   "nome": "Ricota Fresca com Sal 350 g",
+   "marca": "Kase Haus",
+   "embalagem": "350 g",
+   "categoria": "Queijos",
+   "preco": 12.97,
+   "unidade": "KG",
+   "estoque": null,
+   "imagem": null,
+   "nutricao": {
+    "kcal": 140,
+    "carboidratos": 3.8,
+    "proteinas": 12.6,
+    "gordurasTotais": 8.1,
+    "gordurasSaturadas": 5.0,
+    "sodio": 280
+   }
+  },
+  {
    "codigo": "178",
    "nome": "Cheddar Cremoso Bisnaga 1,010 kg",
    "marca": "Alcremo",
@@ -719,6 +738,25 @@ window.CATALOGO = {
     "gordurasTotais": 86.0,
     "gordurasSaturadas": 48.0,
     "sodio": 4
+   }
+  },
+  {
+   "codigo": "133",
+   "nome": "Manteiga em Bloco com Sal 5 kg",
+   "marca": "Wagner",
+   "embalagem": "Bloco 5 kg",
+   "categoria": "Laticínios & Cremosos",
+   "preco": 28.82,
+   "unidade": "KG",
+   "estoque": null,
+   "imagem": null,
+   "nutricao": {
+    "kcal": 726,
+    "carboidratos": 0.1,
+    "proteinas": 0.4,
+    "gordurasTotais": 82.4,
+    "gordurasSaturadas": 50.0,
+    "sodio": 579
    }
   },
   {

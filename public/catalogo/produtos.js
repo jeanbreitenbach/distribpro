@@ -399,15 +399,15 @@ window.CATALOGO = {
    ]
   },
   {
-   "codigo": "369",
-   "nome": "Queijo Mussarela Fatiada P4",
-   "marca": "Edulat",
-   "embalagem": "Peça fatiada",
+   "codigo": "373",
+   "nome": "Queijo Mussarela Inteira P4",
+   "marca": "Kase Haus",
+   "embalagem": "Peça",
    "categoria": "Queijos",
-   "preco": 36.0,
+   "preco": 34.06,
    "unidade": "KG",
    "estoque": null,
-   "imagem": null,
+   "imagem": "img/kh373_a.jpg",
    "nutricao": {
     "kcal": 330,
     "carboidratos": 3.0,
@@ -418,12 +418,31 @@ window.CATALOGO = {
    }
   },
   {
-   "codigo": "373",
-   "nome": "Queijo Mussarela Inteira P4",
+   "codigo": "378",
+   "nome": "Queijo Provolone 2 kg",
    "marca": "Kase Haus",
-   "embalagem": "Peça",
+   "embalagem": "Peça 2 kg",
    "categoria": "Queijos",
-   "preco": 34.06,
+   "preco": 45.72,
+   "unidade": "KG",
+   "estoque": null,
+   "imagem": "img/kh378_a.jpg",
+   "nutricao": {
+    "kcal": 352,
+    "carboidratos": 2.1,
+    "proteinas": 25.6,
+    "gordurasTotais": 26.6,
+    "gordurasSaturadas": 17.1,
+    "sodio": 876
+   }
+  },
+  {
+   "codigo": "369",
+   "nome": "Queijo Mussarela Fatiada P4",
+   "marca": "Edulat",
+   "embalagem": "Peça fatiada",
+   "categoria": "Queijos",
+   "preco": 36.0,
    "unidade": "KG",
    "estoque": null,
    "imagem": null,
@@ -453,25 +472,6 @@ window.CATALOGO = {
     "gordurasTotais": 29.1,
     "gordurasSaturadas": 17.0,
     "sodio": 580
-   }
-  },
-  {
-   "codigo": "378",
-   "nome": "Queijo Provolone 2 kg",
-   "marca": "Kase Haus",
-   "embalagem": "Peça 2 kg",
-   "categoria": "Queijos",
-   "preco": 45.72,
-   "unidade": "KG",
-   "estoque": null,
-   "imagem": null,
-   "nutricao": {
-    "kcal": 352,
-    "carboidratos": 2.1,
-    "proteinas": 25.6,
-    "gordurasTotais": 26.6,
-    "gordurasSaturadas": 17.1,
-    "sodio": 876
    }
   },
   {

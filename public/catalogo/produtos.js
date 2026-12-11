@@ -419,7 +419,7 @@ window.CATALOGO = {
   },
   {
    "codigo": "378",
-   "nome": "Queijo Provolone 2 kg",
+   "nome": "Queijo Provolone Fresco Sabor Defumado 2 kg",
    "marca": "Kase Haus",
    "embalagem": "Peça 2 kg",
    "categoria": "Queijos",

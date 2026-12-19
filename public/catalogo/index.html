@@ -388,11 +388,12 @@ footer a{color:inherit}
 
   const VD = { kcal: 2000, carboidratos: 300, proteinas: 50, gordurasTotais: 65, gordurasSaturadas: 20, sodio: 2000 };
   function preencher(p) {
-    const fotos = [...(p.fotos || []), p.imagem].filter(Boolean);
+    // Na janela e no zoom usa a foto em alta resolução (img/hd/)
+    const fotos = [...(p.fotos || []), p.imagem].filter(Boolean).map(f => f.replace(/^img\//, 'img/hd/'));
     zLista = fotos;
     const lupa = fotos.length ? '<button type="button" class="lupa" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>' : '';
-    $('jFoto').innerHTML = fotos.length < 2 ? foto(p, true) + lupa
-      : `<div class="galeria"><div class="trilho">${fotos.map(f => `<img src="${esc(f)}" alt="${esc(p.nome)}">`).join('')}</div>
+    $('jFoto').innerHTML = fotos.length < 2 ? (fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(p.nome)}">` : foto(p, true)) + lupa
+      : `<div class="galeria"><div class="trilho">${fotos.map((f, i) => `<img src="${esc(f)}" alt="${esc(p.nome)}"${i ? ' loading="lazy"' : ''}>`).join('')}</div>
          <button type="button" class="seta esq" data-d="-1" aria-label="Foto anterior">‹</button><button type="button" class="seta dir" data-d="1" aria-label="Próxima foto">›</button>
          <div class="pontos">${fotos.map((_, i) => `<button type="button" data-f="${i}" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"></button>`).join('')}</div>${lupa}</div>`;
     $('jCod').textContent = (p.codigo ? `Código ${p.codigo} · ` : '') + p.categoria;

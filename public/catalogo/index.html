@@ -101,6 +101,18 @@ dialog::backdrop{background:rgba(30,12,8,.55)}
 .j-foto{position:relative}
 .j-foto img{width:100%;height:100%;object-fit:contain}
 .galeria{position:absolute;inset:0}
+.j-foto img{cursor:zoom-in}
+.lupa{position:absolute;right:10px;bottom:10px;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lupa svg{width:22px;height:22px}
+.galeria .lupa{bottom:26px}
+/* Foto ampliada (zoom) */
+.zoom{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoom img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;will-change:transform;-webkit-user-drag:none;cursor:grab}
+.zoom .fechar{top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;font-size:26px;background:rgba(255,255,255,.18)}
+.zoom .seta{z-index:2;width:44px;height:44px;background:rgba(255,255,255,.18)}
+.z-cont{position:absolute;top:calc(22px + env(safe-area-inset-top));left:16px;color:#fff;font-size:14px;font-weight:700;opacity:.85}
+.z-dica{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:7px 14px;border-radius:16px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.z-dica.some{opacity:0}
 .trilho{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .trilho::-webkit-scrollbar{display:none}
 .trilho img{flex:0 0 100%;scroll-snap-align:center}
@@ -315,6 +327,17 @@ footer a{color:inherit}
   </div>
 </dialog>
 
+<dialog id="zoom" aria-label="Foto ampliada">
+  <div class="zoom" id="zArea">
+    <img id="zImg" alt="" draggable="false">
+    <div class="z-cont" id="zCont"></div>
+    <button type="button" class="seta esq" id="zAnt" aria-label="Foto anterior">‹</button>
+    <button type="button" class="seta dir" id="zProx" aria-label="Próxima foto">›</button>
+    <button type="button" class="fechar" id="zFechar" aria-label="Fechar foto">×</button>
+    <div class="z-dica" id="zDica">Use dois dedos ou toque duas vezes para ampliar</div>
+  </div>
+</dialog>
+
 <script src="produtos.js"></script>
 <script>
 (() => {
@@ -366,10 +389,12 @@ footer a{color:inherit}
   const VD = { kcal: 2000, carboidratos: 300, proteinas: 50, gordurasTotais: 65, gordurasSaturadas: 20, sodio: 2000 };
   function preencher(p) {
     const fotos = [...(p.fotos || []), p.imagem].filter(Boolean);
-    $('jFoto').innerHTML = fotos.length < 2 ? foto(p, true)
+    zLista = fotos;
+    const lupa = fotos.length ? '<button type="button" class="lupa" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>' : '';
+    $('jFoto').innerHTML = fotos.length < 2 ? foto(p, true) + lupa
       : `<div class="galeria"><div class="trilho">${fotos.map(f => `<img src="${esc(f)}" alt="${esc(p.nome)}">`).join('')}</div>
          <button type="button" class="seta esq" data-d="-1" aria-label="Foto anterior">‹</button><button type="button" class="seta dir" data-d="1" aria-label="Próxima foto">›</button>
-         <div class="pontos">${fotos.map((_, i) => `<button type="button" data-f="${i}" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"></button>`).join('')}</div></div>`;
+         <div class="pontos">${fotos.map((_, i) => `<button type="button" data-f="${i}" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"></button>`).join('')}</div>${lupa}</div>`;
     $('jCod').textContent = (p.codigo ? `Código ${p.codigo} · ` : '') + p.categoria;
     $('jNome').textContent = p.nome;
     $('jMarca').textContent = p.marca === '—' ? '' : `Marca: ${p.marca}`;
@@ -416,9 +441,116 @@ footer a{color:inherit}
     $('janela').querySelector('.corpo').scrollTop = 0;
   }
 
+  // Foto ampliada: pinça com dois dedos, toque duplo, roda do mouse, arrastar
+  let zLista = [], zI = 0, zs = 1, ztx = 0, zty = 0, zDicaT;
+  const zArea = $('zArea'), zImg = $('zImg'), zPtr = new Map();
+  let zPinca = null, zArr = null, zUltToque = 0;
+  function zAplicar(anim) {
+    zImg.style.transition = anim ? 'transform .22s ease-out' : 'none';
+    zImg.style.transform = `translate(${ztx}px,${zty}px) scale(${zs})`;
+  }
+  function zLimitar() {
+    const W = zArea.clientWidth, H = zArea.clientHeight;
+    if (zs <= 1) { zs = 1; ztx = 0; zty = 0; return; }
+    const nw = zImg.naturalWidth || W, nh = zImg.naturalHeight || H, r = Math.min(W / nw, H / nh);
+    const iw = nw * r, ih = nh * r, ox = (W - iw) / 2, oy = (H - ih) / 2;
+    const eixo = (t, tam, o, vis) => tam * zs <= vis ? (vis - tam * zs) / 2 - o * zs
+      : Math.min(-o * zs, Math.max(vis - (o + tam) * zs, t));
+    ztx = eixo(ztx, iw, ox, W); zty = eixo(zty, ih, oy, H);
+  }
+  function zZoomEm(nova, cx, cy) {
+    nova = Math.min(4, Math.max(1, nova));
+    ztx = cx - (cx - ztx) * nova / zs; zty = cy - (cy - zty) * nova / zs; zs = nova;
+    zLimitar();
+  }
+  function zMostrar(i) {
+    const n = zLista.length; zI = (i + n) % n;
+    zs = 1; ztx = 0; zty = 0; zAplicar(false);
+    zImg.src = zLista[zI]; zImg.alt = atual ? atual.nome : '';
+    $('zCont').textContent = n > 1 ? `${zI + 1} / ${n}` : '';
+    $('zAnt').hidden = $('zProx').hidden = n < 2;
+  }
+  function abrirZoom(i) {
+    if (!zLista.length) return;
+    zMostrar(i); $('zoom').showModal();
+    const d = $('zDica'); d.classList.remove('some'); clearTimeout(zDicaT);
+    zDicaT = setTimeout(() => d.classList.add('some'), 2600);
+  }
+  zImg.addEventListener('load', () => { zLimitar(); zAplicar(false); });
+  $('zFechar').addEventListener('click', () => $('zoom').close());
+  $('zAnt').addEventListener('click', () => zMostrar(zI - 1));
+  $('zProx').addEventListener('click', () => zMostrar(zI + 1));
+  ['zFechar', 'zAnt', 'zProx'].forEach(id => $(id).addEventListener('pointerdown', e => e.stopPropagation()));
+  zArea.addEventListener('pointerdown', e => {
+    zArea.setPointerCapture(e.pointerId);
+    zPtr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (zPtr.size === 2) {
+      const [a, b] = [...zPtr.values()];
+      zPinca = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: zs, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, tx: ztx, ty: zty };
+      zArr = null;
+    } else if (zPtr.size === 1) {
+      zArr = { x: e.clientX, y: e.clientY, tx: ztx, ty: zty, t: Date.now(), moveu: false };
+    }
+  });
+  zArea.addEventListener('pointermove', e => {
+    if (!zPtr.has(e.pointerId)) return;
+    zPtr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (zPinca && zPtr.size >= 2) {
+      const [a, b] = [...zPtr.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const nova = Math.min(4, Math.max(1, zPinca.s * d / zPinca.d));
+      ztx = mx - (zPinca.mx - zPinca.tx) * nova / zPinca.s;
+      zty = my - (zPinca.my - zPinca.ty) * nova / zPinca.s;
+      zs = nova; zLimitar(); zAplicar(false);
+    } else if (zArr) {
+      const dx = e.clientX - zArr.x, dy = e.clientY - zArr.y;
+      if (Math.abs(dx) + Math.abs(dy) > 8) zArr.moveu = true;
+      if (zs > 1) { ztx = zArr.tx + dx; zty = zArr.ty + dy; zLimitar(); }
+      else if (zLista.length > 1) { ztx = dx; zty = 0; }
+      zAplicar(false);
+    }
+  });
+  function zSolta(e) {
+    if (!zPtr.has(e.pointerId)) return;
+    zPtr.delete(e.pointerId);
+    if (zPinca) {
+      if (zPtr.size < 2) zPinca = null;
+      if (zPtr.size === 1) { const [p] = [...zPtr.values()]; zArr = { x: p.x, y: p.y, tx: ztx, ty: zty, t: 0, moveu: true }; }
+      return;
+    }
+    if (!zArr || zPtr.size) return;
+    const dx = e.clientX - zArr.x, a = zArr; zArr = null;
+    if (zs <= 1 && a.moveu) {
+      if (Math.abs(dx) > 60 && zLista.length > 1) { zMostrar(zI + (dx < 0 ? 1 : -1)); return; }
+      ztx = 0; zAplicar(true); return;
+    }
+    if (!a.moveu && Date.now() - a.t < 300) {
+      const agora = Date.now();
+      if (agora - zUltToque < 320) {
+        zUltToque = 0;
+        if (zs > 1) { zs = 1; zLimitar(); } else zZoomEm(2.5, e.clientX, e.clientY);
+        zAplicar(true);
+      } else zUltToque = agora;
+    }
+  }
+  zArea.addEventListener('pointerup', zSolta);
+  zArea.addEventListener('pointercancel', zSolta);
+  zArea.addEventListener('wheel', e => {
+    e.preventDefault();
+    zZoomEm(zs * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX, e.clientY); zAplicar(true);
+  }, { passive: false });
+  $('zoom').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') zMostrar(zI - 1);
+    if (e.key === 'ArrowRight') zMostrar(zI + 1);
+  });
+
   // Galeria de fotos na janela do produto: arrastar, setas ou bolinhas
   $('jFoto').addEventListener('click', e => {
-    const t = $('jFoto').querySelector('.trilho'); if (!t) return;
+    const t = $('jFoto').querySelector('.trilho');
+    if (e.target.closest('.lupa') || e.target.tagName === 'IMG') {
+      abrirZoom(t ? Math.round(t.scrollLeft / t.clientWidth) : 0); return;
+    }
+    if (!t) return;
     const s = e.target.closest('.seta'), b = e.target.closest('.pontos button');
     if (s) t.scrollBy({ left: +s.dataset.d * t.clientWidth, behavior: 'smooth' });
     if (b) t.scrollTo({ left: +b.dataset.f * t.clientWidth, behavior: 'smooth' });

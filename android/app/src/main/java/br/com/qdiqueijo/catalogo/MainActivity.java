@@ -52,8 +52,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Voltar fecha a janela aberta (produto ou carrinho); senão sai do app.
-        web.evaluateJavascript("(function(){var d=document.querySelector('dialog[open]');if(d){d.close();return true}return false})()",
+        // Voltar fecha a janela aberta por último (foto ampliada, produto ou carrinho); senão sai do app.
+        web.evaluateJavascript("(function(){var l=document.querySelectorAll('dialog[open]');var d=l[l.length-1];if(d){d.close();return true}return false})()",
             aberto -> { if (!"true".equals(aberto)) MainActivity.super.onBackPressed(); });
     }
 }

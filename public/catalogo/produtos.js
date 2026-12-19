@@ -448,7 +448,13 @@ window.CATALOGO = {
     "gordurasTotais": 26.6,
     "gordurasSaturadas": 17.1,
     "sodio": 876
-   }
+   },
+   "fotos": [
+    "img/p378_a.jpg",
+    "img/p378_b.jpg",
+    "img/p378_c.jpg",
+    "img/p378_d.jpg"
+   ]
   },
   {
    "codigo": "369",
@@ -497,7 +503,7 @@ window.CATALOGO = {
    "preco": 12.97,
    "unidade": "KG",
    "estoque": null,
-   "imagem": null,
+   "imagem": "img/p379_a.jpg",
    "nutricao": {
     "kcal": 140,
     "carboidratos": 3.8,
@@ -505,7 +511,10 @@ window.CATALOGO = {
     "gordurasTotais": 8.1,
     "gordurasSaturadas": 5.0,
     "sodio": 280
-   }
+   },
+   "fotos": [
+    "img/p379_b.jpg"
+   ]
   },
   {
    "codigo": "178",
@@ -733,7 +742,10 @@ window.CATALOGO = {
     "gordurasTotais": 35.0,
     "gordurasSaturadas": 22.0,
     "sodio": 40
-   }
+   },
+   "fotos": [
+    "img/p377_a.jpg"
+   ]
   },
   {
    "codigo": "376",

@@ -790,7 +790,12 @@ window.CATALOGO = {
     "gordurasTotais": 6.7,
     "gordurasSaturadas": 2.4,
     "sodio": 943
-   }
+   },
+   "fotos": [
+    "img/p75_a.jpg",
+    "img/p75_b.jpg",
+    "img/p75_c.jpg"
+   ]
   },
   {
    "codigo": "146",

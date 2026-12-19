@@ -1273,7 +1273,12 @@ window.CATALOGO = {
     "gordurasTotais": 30.6,
     "gordurasSaturadas": 11.0,
     "sodio": 1574
-   }
+   },
+   "fotos": [
+    "img/p96_a.jpg",
+    "img/p96_b.jpg",
+    "img/p96_c.jpg"
+   ]
   },
   {
    "codigo": "62",

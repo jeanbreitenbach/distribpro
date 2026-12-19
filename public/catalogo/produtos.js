@@ -199,7 +199,7 @@ window.CATALOGO = {
    "preco": 34.74,
    "unidade": "KG",
    "estoque": null,
-   "imagem": "img/p04_0.jpg",
+   "imagem": "img/p87_a.jpg",
    "nutricao": {
     "kcal": 330,
     "carboidratos": 3.0,

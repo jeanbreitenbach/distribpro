@@ -833,7 +833,11 @@ window.CATALOGO = {
     "gordurasTotais": 39.0,
     "gordurasSaturadas": 14.0,
     "sodio": 1200
-   }
+   },
+   "fotos": [
+    "img/p32_a.jpg",
+    "img/p32_b.jpg"
+   ]
   },
   {
    "codigo": "3",

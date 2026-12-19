@@ -70,7 +70,11 @@ window.CATALOGO = {
     "gordurasTotais": 29.0,
     "gordurasSaturadas": 18.0,
     "sodio": 550
-   }
+   },
+   "fotos": [
+    "img/p201_a.jpg",
+    "img/p201_b.jpg"
+   ]
   },
   {
    "codigo": "126",
@@ -355,7 +359,12 @@ window.CATALOGO = {
     "gordurasTotais": 8.1,
     "gordurasSaturadas": 5.0,
     "sodio": 280
-   }
+   },
+   "fotos": [
+    "img/p209_a.jpg",
+    "img/p209_b.jpg",
+    "img/p209_c.jpg"
+   ]
   },
   {
    "codigo": "374",
@@ -415,7 +424,12 @@ window.CATALOGO = {
     "gordurasTotais": 25.2,
     "gordurasSaturadas": 15.0,
     "sodio": 580
-   }
+   },
+   "fotos": [
+    "img/p373_a.jpg",
+    "img/p373_b.jpg",
+    "img/p373_c.jpg"
+   ]
   },
   {
    "codigo": "378",
@@ -875,7 +889,13 @@ window.CATALOGO = {
     "gordurasTotais": 39.0,
     "gordurasSaturadas": 14.0,
     "sodio": 1200
-   }
+   },
+   "fotos": [
+    "img/p106_a.jpg",
+    "img/p106_b.jpg",
+    "img/p106_c.jpg",
+    "img/p106_d.jpg"
+   ]
   },
   {
    "codigo": "50",
@@ -894,7 +914,12 @@ window.CATALOGO = {
     "gordurasTotais": 39.0,
     "gordurasSaturadas": 14.0,
     "sodio": 1200
-   }
+   },
+   "fotos": [
+    "img/p50_b.jpg",
+    "img/p50_a.jpg",
+    "img/p50_c.jpg"
+   ]
   },
   {
    "codigo": "65",
@@ -970,7 +995,10 @@ window.CATALOGO = {
     "gordurasTotais": 29.0,
     "gordurasSaturadas": 11.0,
     "sodio": 1150
-   }
+   },
+   "fotos": [
+    "img/p43_a.jpg"
+   ]
   },
   {
    "codigo": "337",
@@ -1449,7 +1477,11 @@ window.CATALOGO = {
     "gordurasTotais": 6.0,
     "gordurasSaturadas": 3.5,
     "sodio": 120
-   }
+   },
+   "fotos": [
+    "img/p340_a.jpg",
+    "img/p340_b.jpg"
+   ]
   },
   {
    "codigo": "52",

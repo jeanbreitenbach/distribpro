@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Floripa Agora</title>
+  <meta name="description" content="Fotos de Florianópolis postadas agora, por quem está lá.">
+  <meta name="theme-color" content="#0b7a75">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icone-192.png">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca"><span class="ponto"></span>Floripa Agora</h1>
+    <button class="chip-local" id="chipLocal" type="button" title="Atualizar localização">📍 <span id="txtLocal">Localizando…</span></button>
+  </header>
+
+  <main>
+    <!-- FEED -->
+    <section id="tela-feed" class="tela ativa" aria-label="Fotos">
+      <div class="filtros">
+        <div class="seg" role="group" aria-label="Ordem">
+          <button type="button" data-ordem="recentes" class="on">Recentes</button>
+          <button type="button" data-ordem="perto">Perto de mim</button>
+        </div>
+        <select id="fPeriodo" aria-label="Período">
+          <option value="24h">Últimas 24 h</option>
+          <option value="7d" selected>7 dias</option>
+          <option value="30d">30 dias</option>
+          <option value="tudo">Tudo</option>
+        </select>
+        <select id="fBairro" aria-label="Bairro"><option value="">Toda Floripa</option></select>
+      </div>
+      <div id="feed" class="feed"></div>
+      <button type="button" id="maisFeed" class="btn sec mais" hidden>Carregar mais</button>
+    </section>
+
+    <!-- MAPA -->
+    <section id="tela-mapa" class="tela" aria-label="Mapa">
+      <div id="mapa"></div>
+      <div class="mapa-filtro">
+        <select id="mPeriodo" aria-label="Período do mapa">
+          <option value="24h" selected>Últimas 24 h</option>
+          <option value="7d">7 dias</option>
+          <option value="30d">30 dias</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="tela-perfil" class="tela" aria-label="Perfil">
+      <div id="perfil"></div>
+    </section>
+  </main>
+
+  <nav class="abas" aria-label="Navegação">
+    <button type="button" data-tela="feed" class="on"><span>🖼️</span>Fotos</button>
+    <button type="button" data-tela="mapa"><span>🗺️</span>Mapa</button>
+    <button type="button" id="btnPostar" class="postar" aria-label="Postar foto"><span>📷</span></button>
+    <button type="button" data-tela="perfil"><span>👤</span>Perfil</button>
+  </nav>
+
+  <!-- Postar -->
+  <dialog id="dlgPostar" class="folha">
+    <form method="dialog" id="formPostar">
+      <div class="folha-topo">
+        <h2>Postar foto de onde você está</h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <div id="postLocal" class="aviso">📍 Confirmando sua localização…</div>
+      <label class="escolher-foto" id="areaFoto">
+        <input type="file" id="arqFoto" accept="image/*" capture="environment" hidden>
+        <img id="previa" alt="" hidden>
+        <span id="txtFoto">📷 Toque para tirar a foto</span>
+      </label>
+      <textarea id="legenda" maxlength="280" rows="2" placeholder="O que está rolando aqui? (opcional)"></textarea>
+      <label class="check"><input type="checkbox" id="aproximado"> Mostrar só a localização aproximada (~400 m)</label>
+      <p class="erro" id="erroPostar" role="alert"></p>
+      <button type="submit" class="btn" id="btnPublicar" disabled>Publicar</button>
+    </form>
+  </dialog>
+
+  <!-- Ver post -->
+  <dialog id="dlgPost" class="folha grande">
+    <div class="folha-topo">
+      <h2 id="postTitulo">Foto</h2>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">✕</button>
+    </div>
+    <div id="postCorpo"></div>
+  </dialog>
+
+  <!-- Entrar -->
+  <dialog id="dlgEntrar" class="folha">
+    <form method="dialog" id="formEntrar">
+      <div class="folha-topo">
+        <h2 id="entrarTitulo">Entrar</h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <p class="sub" id="entrarSub">Entre para postar e curtir fotos.</p>
+      <input id="apelido" autocomplete="username" placeholder="Apelido" required minlength="3" maxlength="24">
+      <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required minlength="6">
+      <p class="erro" id="erroEntrar" role="alert"></p>
+      <button type="submit" class="btn" id="btnEntrar">Entrar</button>
+      <button type="button" class="link" id="trocaModo">Não tem conta? Criar agora</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

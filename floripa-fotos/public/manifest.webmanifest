@@ -1,0 +1,17 @@
+{
+  "name": "Floripa Agora",
+  "short_name": "Floripa Agora",
+  "description": "Fotos de Florianópolis postadas agora, por quem está lá.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f8",
+  "theme_color": "#0b7a75",
+  "icons": [
+    { "src": "/icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

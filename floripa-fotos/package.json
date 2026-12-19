@@ -1,0 +1,14 @@
+{
+  "name": "floripa-agora",
+  "version": "1.0.0",
+  "description": "Fotos de Florianópolis postadas por quem está no lugar, agora",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.js",
+    "test:ui": "node tests/ui.smoke.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1080,7 +1080,11 @@ window.CATALOGO = {
     "gordurasTotais": 4.0,
     "gordurasSaturadas": 1.4,
     "sodio": 1100
-   }
+   },
+   "fotos": [
+    "img/p73_a.jpg",
+    "img/p73_b.jpg"
+   ]
   },
   {
    "codigo": "211",
